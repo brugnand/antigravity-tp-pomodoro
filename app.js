@@ -20,6 +20,7 @@
   const sessionCountEl = document.getElementById('session-count');
   const sessionUnitEl = document.getElementById('session-unit');
   const soundToggleBtn = document.getElementById('sound-toggle');
+  const themeToggleBtn = document.getElementById('theme-toggle');
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
   const activeTaskLabelEl = document.getElementById('active-task-label');
   const ringProgressEl = document.getElementById('ring-progress');
@@ -74,7 +75,8 @@
       tasks: [],
       activeTaskId: null,
       sessions: { date: today, count: 0 },
-      soundEnabled: true
+      soundEnabled: true,
+      theme: 'dark'
     };
 
     try {
@@ -109,8 +111,9 @@
           : { date: today, count: 0 };
 
       const soundEnabled = typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true;
+      const theme = parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : 'dark';
 
-      return { tasks, activeTaskId, sessions, soundEnabled };
+      return { tasks, activeTaskId, sessions, soundEnabled, theme };
     } catch {
       return fallback;
     }
@@ -184,6 +187,24 @@
 
   // Ring setup
   ringProgressEl.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
+
+  // Applique le thème courant sur l'élément racine et met à jour l'état du bouton
+  function applyTheme() {
+    const isLight = state.theme === 'light';
+    document.documentElement.dataset.theme = state.theme;
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    const label = isLight ? 'Passer en mode sombre' : 'Passer en mode clair';
+    themeToggleBtn.setAttribute('aria-label', label);
+    themeToggleBtn.title = label;
+  }
+
+  // Bascule entre mode sombre et mode clair puis enregistre la préférence
+  function toggleTheme() {
+    state.theme = state.theme === 'light' ? 'dark' : 'light';
+    saveState();
+    applyTheme();
+    announce(state.theme === 'light' ? 'Mode clair activé.' : 'Mode sombre activé.');
+  }
 
   // Rendering
   function renderHeader() {
@@ -491,6 +512,8 @@
     renderHeader();
   });
 
+  themeToggleBtn.addEventListener('click', toggleTheme);
+
   taskForm.addEventListener('submit', (event) => {
     event.preventDefault();
     addTask(taskInput.value);
@@ -529,6 +552,7 @@
   });
 
   // Initial render
+  applyTheme();
   renderHeader();
   renderTasks();
   renderTimer();

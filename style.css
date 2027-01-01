@@ -4,21 +4,46 @@
   --surface: #171a21;
   --surface-hover: #1e222b;
   --border: #262b36;
+  --border-hover: #353b4a;
   --text: #e6e8ee;
   --text-muted: #8b92a5;
   --accent: #e06c55;
   --accent-soft: rgba(224, 108, 85, 0.14);
   --accent-hover: #e97e68;
+  --on-accent: #0f1115;
   --danger: #d95c5c;
   --danger-soft: rgba(217, 92, 92, 0.14);
   --radius: 14px;
   --radius-sm: 10px;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-hover: #eef0f4;
+  --border: #dcdfe6;
+  --border-hover: #bcc2cf;
+  --text: #181b22;
+  --text-muted: #5c6375;
+  --accent: #d4573e;
+  --accent-soft: rgba(212, 87, 62, 0.12);
+  --accent-hover: #bf4830;
+  --on-accent: #ffffff;
+  --danger: #c93b3b;
+  --danger-soft: rgba(201, 59, 59, 0.12);
+}
+
 body[data-mode="break"] {
   --accent: #4ea885;
   --accent-soft: rgba(78, 168, 133, 0.14);
   --accent-hover: #5cb995;
+}
+
+:root[data-theme="light"] body[data-mode="break"] {
+  --accent: #2e8564;
+  --accent-soft: rgba(46, 133, 100, 0.12);
+  --accent-hover: #256f53;
 }
 
 *,
@@ -40,6 +65,7 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 button,
@@ -124,6 +150,7 @@ input:focus-visible {
   padding: 0.35rem 0.75rem;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 #session-count {
@@ -157,9 +184,21 @@ input:focus-visible {
   display: none;
 }
 
-.icon-btn[aria-pressed="false"] {
+#sound-toggle[aria-pressed="false"] {
   color: var(--text-muted);
   opacity: 0.75;
+}
+
+#theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] #theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] #theme-toggle .icon-moon {
+  display: block;
 }
 
 /* Cards */
@@ -168,6 +207,7 @@ input:focus-visible {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Timer Card */
@@ -309,7 +349,7 @@ input:focus-visible {
   flex: 1;
   max-width: 180px;
   background-color: var(--accent);
-  color: #0f1115;
+  color: var(--on-accent);
   font-weight: 600;
 }
 
@@ -395,7 +435,7 @@ input:focus-visible {
 }
 
 .task-input:hover {
-  border-color: #353b4a;
+  border-color: var(--border-hover);
 }
 
 .task-input:focus {
@@ -462,8 +502,8 @@ input:focus-visible {
   content: "";
   width: 10px;
   height: 6px;
-  border-left: 2px solid #0f1115;
-  border-bottom: 2px solid #0f1115;
+  border-left: 2px solid var(--on-accent);
+  border-bottom: 2px solid var(--on-accent);
   transform: rotate(-45deg) scale(0);
   transform-origin: center;
   margin-top: -1px;
